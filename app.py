@@ -5499,29 +5499,29 @@ if equipo_local_nombre and equipo_visitante_nombre:
         prob_tablas["Peligrosidad_Ajustada_V"] = round(peligrosidad_ajustada_v, 2)
          
         
-    col_agregar = st.columns([1])
-    with col_agregar[0]:
-        if st.button(
-            "➕ **Agregar a Lista**", 
-            key=f"btn_agregar_{equipo_local_nombre}_{equipo_visitante_nombre}",
-            use_container_width=True,
-            help="Guarda este análisis en tu lista de partidos"
-        ):
-            from partidos_manager import agregar_partido_a_lista
-            if agregar_partido_a_lista(
-                equipo_local_nombre,
-                equipo_visitante_nombre,
-                prob_tablas,
-            ):
-                st.success(f"✅ {equipo_local_nombre} vs {equipo_visitante_nombre} agregado")
+    # col_agregar = st.columns([1])
+    # with col_agregar[0]:
+    #     if st.button(
+    #         "➕ **Agregar a Lista**", 
+    #         key=f"btn_agregar_{equipo_local_nombre}_{equipo_visitante_nombre}",
+    #         use_container_width=True,
+    #         help="Guarda este análisis en tu lista de partidos"
+    #     ):
+    #         from partidos_manager import agregar_partido_a_lista
+    #         if agregar_partido_a_lista(
+    #             equipo_local_nombre,
+    #             equipo_visitante_nombre,
+    #             prob_tablas,
+    #         ):
+    #             st.success(f"✅ {equipo_local_nombre} vs {equipo_visitante_nombre} agregado")
     
-    if (equipo_local_nombre and equipo_visitante_nombre and
-        resultados is not None and metricas_avanzadas is not None):
-        mostrar_boton_agregar_partido(
-            equipo_local_nombre,
-            equipo_visitante_nombre,
-            prob_tablas,
-        )    
+    # if (equipo_local_nombre and equipo_visitante_nombre and
+    #     resultados is not None and metricas_avanzadas is not None):
+    #     mostrar_boton_agregar_partido(
+    #         equipo_local_nombre,
+    #         equipo_visitante_nombre,
+    #         prob_tablas,
+    #     )    
 
     mostrar_tablas_avanzadas(metricas_avanzadas, lambda1_L, lambda1_V, 
                             df_local_all, df_visitante_all, equipo_local_archivo=equipo_local_nombre, 
