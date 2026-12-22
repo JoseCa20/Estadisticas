@@ -1814,7 +1814,17 @@ def _tabla_rendimiento_cuartos(equipo, condicion, datos):
             fila["Victorias %"] = np.nan
             fila["Gana/Empata %"] = np.nan
 
-        fila["N mín. métricas"] = min(conteos)
+        nombres_rivales = [
+            str(nombre).strip()
+            for nombre in muestra["_nombre_rival"].dropna()
+            if str(nombre).strip()
+        ]
+
+        fila["Rivales"] = (
+            ", ".join(nombres_rivales)
+            if nombres_rivales
+            else "Sin partidos"
+        )
 
         filas.append(fila)
 
@@ -1836,7 +1846,7 @@ def _tabla_rendimiento_cuartos(equipo, condicion, datos):
         "Recibe 1.5",
         "Victorias %",
         "Gana/Empata %",
-        "N mín. métricas",
+        "Rivales",
     ]
 
     columnas_auxiliares = [
